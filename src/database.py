@@ -41,3 +41,11 @@ def get_entries_by_year(year: int, db_path: Path = DB_PATH) -> list[dict]:
             """,(f"{year}-%",),
         ).fetchall()
     return [dict(row) for row in rows]
+
+# def delete_work_day(work_date: str, db_path: Path = DB_PATH) -> None:
+#     """Löscht einen einzelnen Eintrag anhand des Datums."""
+#     with get_connection(db_path) as conn:
+#         conn.execute(
+#             "DELETE FROM work_days WHERE work_date = ?",
+#             (work_date,)
+#         )
