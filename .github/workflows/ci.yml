@@ -29,7 +29,7 @@ jobs:
           pylint src/ --fail-under=8.0
 
       - name: Tests ausführen
-        run: pytest
+        run: python -m pytest
 
       - name: Docker-Image bauen (Test)
         run: docker build -t homeoffice-or-not:ci .
